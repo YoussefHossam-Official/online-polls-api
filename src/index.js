@@ -1,0 +1,10 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+import pollRoutes from './routes/polls.js';
+dotenv.config();
+const app = express();
+app.use(express.json());
+mongoose.connect(process.env.MONGO_URI).then(()=>console.log('DB connected'));
+app.use('/api/polls', pollRoutes);
+app.listen(process.env.PORT||5011, ()=>console.log('Polls API running'));
